@@ -1,0 +1,51 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: EMS ESP BCM IC
+
+BO_ 256 EMS_Engine: 8 EMS
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" IC
+ SG_ CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC" IC
+ SG_ ThrottlePos : 24|8@1+ (0.4,0) [0|100] "%" IC
+ SG_ EMS_AliveCounter : 48|4@1+ (1,0) [0|15] "" IC
+ SG_ EMS_CRC : 56|8@1+ (1,0) [0|255] "" IC
+
+BO_ 416 ESP_WheelSpeed: 8 ESP
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" IC
+ SG_ BrakePedal : 16|1@1+ (1,0) [0|1] "" IC
+ SG_ ESP_AliveCounter : 48|4@1+ (1,0) [0|15] "" IC
+ SG_ ESP_CRC : 56|8@1+ (1,0) [0|255] "" IC
+
+BO_ 752 BCM_Status: 8 BCM
+ SG_ IgnitionState : 0|2@1+ (1,0) [0|3] "" IC
+ SG_ DoorOpen_FL : 8|1@1+ (1,0) [0|1] "" IC
+ SG_ DoorOpen_FR : 9|1@1+ (1,0) [0|1] "" IC
+ SG_ DoorOpen_RL : 10|1@1+ (1,0) [0|1] "" IC
+ SG_ DoorOpen_RR : 11|1@1+ (1,0) [0|1] "" IC
+ SG_ LowBeam : 12|1@1+ (1,0) [0|1] "" IC
+ SG_ BCM_AliveCounter : 48|4@1+ (1,0) [0|15] "" IC
+ SG_ BCM_CRC : 56|8@1+ (1,0) [0|255] "" IC
+
+BO_ 960 IC_Status: 8 IC
+ SG_ DisplayedSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ Warn_EMS_Timeout : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Warn_ESP_Timeout : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Warn_BCM_Timeout : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Warn_E2E_Error : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorWarning : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ IC_AliveCounter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+
+CM_ BU_ IC "Instrument cluster: the device under test (DUT). Every other node is simulated by the restbus.";
+CM_ SG_ 256 EMS_CRC "CRC-8 SAE J1850 over the low byte of the CAN ID and data bytes 0..6.";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 416 20;
+BA_ "GenMsgCycleTime" BO_ 752 100;
+BA_ "GenMsgCycleTime" BO_ 960 100;
+
+VAL_ 752 IgnitionState 0 "OFF" 1 "ACC" 2 "ON" 3 "START" ;

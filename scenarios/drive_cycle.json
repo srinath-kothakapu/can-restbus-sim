@@ -1,0 +1,12 @@
+[
+  {"t": 0.5, "set": {"BCM_Status.IgnitionState": 2, "EMS_Engine.EngineSpeed": 800, "EMS_Engine.CoolantTemp": 20}},
+  {"t": 2.0, "set": {"EMS_Engine.EngineSpeed": 2200, "EMS_Engine.ThrottlePos": 30, "ESP_WheelSpeed.VehicleSpeed": 50}},
+  {"t": 4.0, "set": {"ESP_WheelSpeed.VehicleSpeed": 87.5, "EMS_Engine.CoolantTemp": 85}},
+  {"t": 6.0, "stop_ecu": "ESP"},
+  {"t": 8.0, "start_ecu": "ESP"},
+  {"t": 10.0, "fault": {"EMS_Engine": "crc"}},
+  {"t": 12.0, "clear_faults": "EMS_Engine"},
+  {"t": 14.0, "set": {"BCM_Status.DoorOpen_FL": 1}},
+  {"t": 15.0, "set": {"BCM_Status.DoorOpen_FL": 0, "ESP_WheelSpeed.VehicleSpeed": 0, "ESP_WheelSpeed.BrakePedal": 1}},
+  {"t": 17.0, "set": {"BCM_Status.IgnitionState": 0, "EMS_Engine.EngineSpeed": 0}}
+]
